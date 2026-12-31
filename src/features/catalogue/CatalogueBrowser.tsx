@@ -6,7 +6,7 @@ import { Search, SlidersHorizontal, X } from "lucide-react";
 import type { CategoryRecord, ProductRecord } from "@/server/queries";
 import { ProductCard } from "./ProductCard";
 
-const PAGE_SIZE = 9;
+const PAGE_SIZE = 12;
 
 export function CatalogueBrowser({
   products,
@@ -51,7 +51,7 @@ export function CatalogueBrowser({
 
   return (
     <div>
-      <div className="mb-8 flex flex-col gap-4 border border-line bg-panel p-4 sm:p-6">
+      <div className="glass-surface mb-8 flex flex-col gap-4 rounded-2xl p-4 sm:p-6">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:items-center">
           <form
             onSubmit={(e) => {
@@ -173,7 +173,7 @@ export function CatalogueBrowser({
         </div>
       ) : (
         <>
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {visible.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
@@ -184,7 +184,7 @@ export function CatalogueBrowser({
               <button
                 type="button"
                 onClick={() => setVisibleCount((n) => n + PAGE_SIZE)}
-                className="border border-cobalt bg-transparent px-6 py-4 text-base font-semibold text-charcoal transition-colors hover:bg-cobalt hover:text-white"
+                className="glass-pill rounded-md border border-cobalt px-8 py-4 text-xs font-semibold uppercase tracking-widest text-charcoal transition-colors hover:bg-cobalt hover:text-white"
               >
                 Load more packs ({products.length - visibleCount} remaining)
               </button>

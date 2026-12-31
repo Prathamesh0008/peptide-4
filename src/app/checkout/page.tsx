@@ -12,23 +12,26 @@ export const metadata: Metadata = {
 export default function CheckoutPage() {
   const adapter = getPaymentAdapterStatus();
   return (
-    <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-      <Breadcrumbs
-        items={[
-          { label: "Cart", href: "/cart" },
-          { label: "Checkout" },
-        ]}
-      />
-      <h1 className="mb-2 font-bold text-2xl font-semibold text-charcoal sm:text-5xl">
-        Demo checkout
-      </h1>
-      <p className="mb-8 text-base text-muted">
-        Uses server-verified integer paise totals, Indian PIN & mobile validation, and a local payment simulator. No card details are collected.
-      </p>
-      <CheckoutClient
-        demoEnabled={adapter.demoEnabled}
-        codEnabled={adapter.codEnabled}
-      />
-    </section>
+    <div className="relative overflow-hidden">
+      <div className="ambient-royal pointer-events-none absolute -right-24 top-16 h-80 w-80 rounded-full opacity-35" aria-hidden="true" />
+      <section className="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+        <Breadcrumbs
+          items={[
+            { label: "Cart", href: "/cart" },
+            { label: "Checkout" },
+          ]}
+        />
+        <h1 className="mt-2 mb-2 font-serif text-5xl font-bold text-charcoal">
+          Checkout
+        </h1>
+        <p className="mb-8 text-base text-muted">
+          Enter delivery details for India. This preview uses a local payment simulator — no real card details are collected.
+        </p>
+        <CheckoutClient
+          demoEnabled={adapter.demoEnabled}
+          codEnabled={adapter.codEnabled}
+        />
+      </section>
+    </div>
   );
 }

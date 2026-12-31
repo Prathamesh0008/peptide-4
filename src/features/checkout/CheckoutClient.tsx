@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { CheckCircle2, CreditCard, Truck } from "lucide-react";
@@ -344,9 +345,9 @@ export function CheckoutClient({
   return (
     <form onSubmit={placeOrder} className="grid grid-cols-1 gap-8 lg:grid-cols-12">
       <div className="space-y-6 lg:col-span-7">
-        <div className="border border-line bg-panel p-6">
-          <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-charcoal">
-            1. Shipping Address (India · Demo Only)
+        <div className="glass-surface rounded-2xl p-6 sm:p-8">
+          <h2 className="font-serif text-2xl font-bold text-charcoal">
+            Delivery
           </h2>
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
@@ -561,20 +562,31 @@ export function CheckoutClient({
       </div>
 
       <aside className="lg:col-span-5">
-        <div className="sticky top-24 border border-line bg-panel p-6">
-          <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-charcoal">
-            Review Items ({items.reduce((s, i) => s + i.qty, 0)})
+        <div className="glass-surface sticky top-24 rounded-2xl p-6 sm:p-8">
+          <h2 className="font-mono text-xs font-semibold uppercase tracking-widest text-muted">
+            Order Summary ({items.reduce((s, i) => s + i.qty, 0)})
           </h2>
-          <ul className="mt-4 divide-y divide-line text-base">
+          <ul className="mt-6 space-y-4 text-base">
             {items.map((item) => (
-              <li key={item.variantId} className="flex justify-between gap-4 py-2">
-                <div className="min-w-0">
-                  <p className="truncate font-medium text-charcoal">{item.productName}</p>
-                  <p className="text-xs text-muted">
-                    {item.variantLabel} × {item.qty}
-                  </p>
+              <li key={item.variantId} className="flex items-center gap-4">
+                <div className="relative h-16 w-16 shrink-0 rounded-lg border border-line bg-black">
+                  <Image
+                    src={`${item.imageUrl}?v=3`}
+                    unoptimized
+                    alt={item.productName}
+                    fill
+                    sizes="64px"
+                    className="rounded-lg object-cover"
+                  />
+                  <span className="absolute -right-2 -top-2 flex h-6 min-w-6 items-center justify-center rounded-full bg-cobalt px-1 font-mono text-xs font-bold text-white shadow tabular-nums">
+                    {item.qty}
+                  </span>
                 </div>
-                <span className="font-medium tabular-nums">
+                <div className="min-w-0 flex-1">
+                  <p className="truncate font-semibold text-charcoal">{item.productName}</p>
+                  <p className="text-xs text-muted">{item.variantLabel}</p>
+                </div>
+                <span className="font-semibold tabular-nums text-white">
                   {formatInr(item.unitPricePaise * item.qty)}
                 </span>
               </li>
@@ -582,36 +594,37 @@ export function CheckoutClient({
           </ul>
 
           {totals ? (
-            <dl className="mt-4 space-y-2 border-t border-line pt-4 text-base">
+            <dl className="mt-6 space-y-2 border-t border-line pt-4 text-base">
               <div className="flex justify-between text-muted">
                 <dt>Subtotal</dt>
-                <dd className="tabular-nums">{formatInr(totals.subtotalPaise)}</dd>
+                <dd className="tabular-nums text-charcoal">{formatInr(totals.subtotalPaise)}</dd>
               </div>
               {totals.discountPaise > 0 ? (
-                <div className="flex justify-between text-cobalt">
+                <div className="flex justify-between text-emerald-300">
                   <dt>Volume discount</dt>
                   <dd className="tabular-nums">-{formatInr(totals.discountPaise)}</dd>
                 </div>
               ) : null}
               <div className="flex justify-between text-muted">
-                <dt>Demo shipping</dt>
-                <dd className="tabular-nums">
+                <dt>Shipping</dt>
+                <dd className="tabular-nums text-charcoal">
                   {totals.shippingPaise === 0 ? "Free" : formatInr(totals.shippingPaise)}
                 </dd>
               </div>
               {totals.codFeePaise > 0 ? (
                 <div className="flex justify-between text-muted">
-                  <dt>COD fee (demo)</dt>
-                  <dd className="tabular-nums">{formatInr(totals.codFeePaise)}</dd>
+                  <dt>COD handling</dt>
+                  <dd className="tabular-nums text-charcoal">{formatInr(totals.codFeePaise)}</dd>
                 </div>
               ) : null}
               <div className="flex justify-between text-xs text-muted">
                 <dt>Included GST (18% sample)</dt>
                 <dd className="tabular-nums">{formatInr(totals.taxIncludedPaise)}</dd>
               </div>
-              <div className="flex justify-between border-t border-line pt-4 text-base font-semibold">
-                <dt>Total (server verified)</dt>
-                <dd className="font-bold text-2xl tabular-nums">
+              <div className="flex items-baseline justify-between border-t border-line pt-4">
+                <dt className="font-bold text-base text-white">Total</dt>
+                <dd className="font-sans text-2xl font-bold tabular-nums text-white">
+                  <span className="mr-2 font-mono text-xs font-normal text-muted">INR</span>
                   {formatInr(totals.totalPaise)}
                 </dd>
               </div>
@@ -621,13 +634,13 @@ export function CheckoutClient({
           <button
             type="submit"
             disabled={busy || (!demoEnabled && !codEnabled)}
-            className="mt-6 w-full bg-cobalt px-6 py-4 text-base font-semibold text-white transition-colors hover:bg-cobalt-dark disabled:opacity-60"
+            className="mt-6 h-12 w-full rounded-md bg-cobalt px-6 text-base font-semibold text-white transition-colors hover:bg-cobalt-dark disabled:opacity-60"
           >
             {busy
               ? "Saving order…"
               : paymentMethod === "cod"
-                ? "Place test COD order"
-                : "Create order & open simulator"}
+                ? "Complete order (COD)"
+                : "Complete order"}
           </button>
         </div>
       </aside>

@@ -430,51 +430,59 @@ export function InventoryWorkbench({
               );
             }
 
-            // Grid card with stable heights
+            // Grid card matching propeptide.in frosted dark-glass cards with stock progress bar
+            const stockPct = oos ? 0 : low ? Math.max(12, Math.min(45, activeVar.stockQty * 10)) : Math.min(100, Math.max(55, activeVar.stockQty * 3));
             return (
               <article
                 key={p.id}
                 data-wb-item
-                className={`flex h-full flex-col rounded border transition-colors ${
-                  flashed ? "border-cobalt bg-cobalt/20" : "border-line bg-panel hover:border-charcoal"
+                className={`glass-card group flex h-full flex-col overflow-hidden rounded-xl transition-all ${
+                  flashed ? "border-cobalt bg-cobalt/15" : "hover:border-cobalt/70"
                 }`}
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-line bg-panel">
-                  <Image src={`${p.imageUrl}?v=3`} unoptimized alt={p.name} fill sizes="(max-width: 640px) 100vw, 25vw" className="object-cover" />
+                <div className="relative aspect-square w-full overflow-hidden bg-black">
+                  <Image src={`${p.imageUrl}?v=3`} unoptimized alt={p.name} fill sizes="(max-width: 640px) 100vw, 25vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#0c101a] to-transparent" aria-hidden="true" />
                   <span
-                    className={`absolute left-2.5 top-2.5 rounded px-2 py-0.5 font-mono text-xs font-bold uppercase ${
-                      oos ? "border border-red-400/40 bg-red-950/90 text-red-200" : low ? "border border-amber-400/40 bg-amber-950/90 text-amber-300" : "bg-cobalt text-white"
+                    className={`glass-pill absolute left-2 top-2 inline-flex items-center gap-2 rounded-full px-2 py-1 font-mono text-xs font-semibold ${
+                      oos ? "border-red-400/40 text-red-300" : low ? "border-amber-400/40 text-amber-300" : "border-emerald-400/40 text-emerald-300"
                     }`}
                   >
-                    {oos ? "Sold out" : low ? `Low · ${activeVar.stockQty}` : `In stock · ${activeVar.stockQty}`}
+                    <span className={`h-2 w-2 rounded-full ${oos ? "bg-red-400" : low ? "bg-amber-400" : "bg-emerald-400"}`} aria-hidden="true" />
+                    {oos ? "Sold out" : low ? `Low · ${activeVar.stockQty}` : "In stock"}
                   </span>
+                  {p.document?.status === "available" ? (
+                    <span className="glass-pill absolute right-2 top-2 rounded-full border-emerald-400/40 px-2 py-1 font-mono text-xs font-semibold text-emerald-300">
+                      PDF
+                    </span>
+                  ) : null}
                 </div>
-                <div className="flex flex-1 flex-col p-4">
+                <div className="flex flex-1 flex-col items-center p-4 text-center">
                   <Link href={`/products/${p.slug}`} className="text-base font-bold text-charcoal hover:text-cobalt">
                     {p.name}
                   </Link>
-                  <div className="mt-2 flex flex-wrap gap-1">
+                  <div className="mt-2 flex flex-wrap justify-center gap-1">
                     {p.variants.map((v) => (
                       <button
                         key={v.id}
                         type="button"
                         aria-pressed={v.id === activeVar.id}
                         onClick={() => setVariantChoice((prev) => ({ ...prev, [p.id]: v.id }))}
-                        className={`rounded border px-2 py-0.5 text-xs font-semibold ${
+                        className={`rounded border px-2 py-0.5 font-mono text-xs font-medium whitespace-nowrap ${
                           v.id === activeVar.id
-                            ? "border-cobalt bg-cobalt text-white"
+                            ? "border-cobalt bg-cobalt/20 text-white"
                             : v.stockQty === 0
-                              ? "border-line bg-panel text-muted line-through"
-                              : "border-line bg-surface text-charcoal"
+                              ? "border-line bg-transparent text-muted line-through opacity-55"
+                              : "border-line bg-white/[0.03] text-muted hover:border-cobalt/60 hover:text-charcoal"
                         }`}
                       >
-                        {v.label}
+                        {v.label.replace(/ pack$/i, "")}
                       </button>
                     ))}
                   </div>
-                  <div className="mt-auto pt-4">
-                    <div className="mb-2 flex items-center justify-between">
-                      <span className="text-base font-bold tabular-nums text-charcoal">{formatInr(activeVar.pricePaise)}</span>
+                  <div className="mt-auto w-full space-y-2 pt-4">
+                    <div className="flex items-center justify-between">
+                      <span className="text-base font-bold tabular-nums text-white">{formatInr(activeVar.pricePaise)}</span>
                       <button
                         type="button"
                         onClick={(e) => {
@@ -485,6 +493,19 @@ export function InventoryWorkbench({
                       >
                         Quick view
                       </button>
+                    </div>
+                    <div className="space-y-1 text-left">
+                      <p className="font-mono text-xs text-charcoal/80">
+                        {oos ? "Unavailable — alert below" : low ? `Low stock · ${activeVar.stockQty} left` : `${activeVar.stockQty} units left`}
+                      </p>
+                      <div className="h-1 w-full overflow-hidden rounded-full bg-white/10">
+                        <div
+                          className={`h-full rounded-full transition-all duration-300 ${
+                            oos ? "bg-red-500" : low ? "bg-amber-400" : "bg-emerald-400"
+                          }`}
+                          style={{ width: `${stockPct}%` }}
+                        />
+                      </div>
                     </div>
                     {oos ? (
                       <form onSubmit={(e) => void submitRestock(e, p, activeVar.id, activeVar.sku)} className="flex gap-2">
@@ -506,7 +527,7 @@ export function InventoryWorkbench({
                           <span className="min-w-[1.6rem] text-center text-xs font-bold tabular-nums">{qty}</span>
                           <button type="button" onClick={() => setQtyChoice((prev) => ({ ...prev, [activeVar.id]: Math.min(activeVar.stockQty, qty + 1) }))} aria-label="Increase qty" className="p-2"><Plus className="h-3 w-3" /></button>
                         </div>
-                        <button type="button" onClick={() => handleAdd(p)} className="flex-1 rounded bg-cobalt py-2 text-xs font-semibold text-white hover:bg-cobalt-dark">
+                        <button type="button" onClick={() => handleAdd(p)} className="flex-1 rounded-md bg-cobalt py-2 text-xs font-semibold text-white hover:bg-cobalt-dark">
                           {flashed ? "Added ✓" : "Add to cart"}
                         </button>
                       </div>
