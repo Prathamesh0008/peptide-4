@@ -51,8 +51,8 @@ export function CatalogueBrowser({
 
   return (
     <div>
-      <div className="mb-8 flex flex-col gap-4 border border-line bg-white p-4 sm:p-5">
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-12 md:items-center">
+      <div className="mb-8 flex flex-col gap-4 border border-line bg-panel p-4 sm:p-6">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:items-center">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -74,12 +74,12 @@ export function CatalogueBrowser({
                 value={searchDraft}
                 onChange={(e) => setSearchDraft(e.target.value)}
                 placeholder="Search code, pack name or lot…"
-                className="w-full border border-line bg-surface py-2.5 pl-9 pr-3 text-sm text-charcoal"
+                className="w-full border border-line bg-surface py-2 pl-9 pr-4 text-base text-charcoal"
               />
             </div>
             <button
               type="submit"
-              className="bg-cobalt px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-white hover:bg-cobalt-dark"
+              className="bg-cobalt px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] text-white hover:bg-cobalt-dark"
             >
               Search
             </button>
@@ -94,7 +94,7 @@ export function CatalogueBrowser({
                 id="cat-select"
                 value={activeCategory}
                 onChange={(e) => updateQuery({ category: e.target.value || null })}
-                className="w-full border border-line bg-surface px-3 py-2.5 text-sm text-charcoal"
+                className="w-full border border-line bg-surface px-4 py-2 text-base text-charcoal"
               >
                 <option value="">All collections</option>
                 {categories.map((c) => (
@@ -114,7 +114,7 @@ export function CatalogueBrowser({
               id="sort-select"
               value={sort}
               onChange={(e) => updateQuery({ sort: e.target.value === "featured" ? null : e.target.value })}
-              className="w-full border border-line bg-surface px-3 py-2.5 text-sm text-charcoal"
+              className="w-full border border-line bg-surface px-4 py-2 text-base text-charcoal"
             >
               <option value="featured">Featured order</option>
               <option value="price_asc">Price: Low to High</option>
@@ -136,8 +136,8 @@ export function CatalogueBrowser({
           </label>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3 text-xs text-muted">
-          <span className="inline-flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-4 text-xs text-muted">
+          <span className="inline-flex items-center gap-2">
             <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
             Showing <strong className="text-charcoal tabular-nums">{visible.length}</strong> of{" "}
             <strong className="text-charcoal tabular-nums">{products.length}</strong> fictional pack(s)
@@ -146,7 +146,7 @@ export function CatalogueBrowser({
             <button
               type="button"
               onClick={clearFilters}
-              className="inline-flex items-center gap-1 font-semibold text-cobalt hover:text-graphite"
+              className="inline-flex items-center gap-1 font-semibold text-cobalt hover:text-charcoal"
             >
               <X className="h-3.5 w-3.5" />
               Clear filters
@@ -156,17 +156,17 @@ export function CatalogueBrowser({
       </div>
 
       {products.length === 0 ? (
-        <div className="border border-line bg-white p-12 text-center">
-          <h2 className="font-bold text-xl font-semibold text-charcoal">
+        <div className="border border-line bg-panel p-12 text-center">
+          <h2 className="font-bold text-2xl font-semibold text-charcoal">
             No matching reference packs
           </h2>
-          <p className="mt-2 text-sm text-muted">
+          <p className="mt-2 text-base text-muted">
             Try clearing the search query or turning off the in-stock filter to inspect all 14 demo items.
           </p>
           <button
             type="button"
             onClick={clearFilters}
-            className="mt-6 bg-cobalt px-5 py-2.5 text-sm font-semibold text-white hover:bg-cobalt-dark"
+            className="mt-6 bg-cobalt px-6 py-2 text-base font-semibold text-white hover:bg-cobalt-dark"
           >
             Reset catalogue filters
           </button>
@@ -184,7 +184,7 @@ export function CatalogueBrowser({
               <button
                 type="button"
                 onClick={() => setVisibleCount((n) => n + PAGE_SIZE)}
-                className="border border-cobalt bg-transparent px-6 py-3 text-sm font-semibold text-charcoal transition-colors hover:bg-cobalt hover:text-white"
+                className="border border-cobalt bg-transparent px-6 py-4 text-base font-semibold text-charcoal transition-colors hover:bg-cobalt hover:text-white"
               >
                 Load more packs ({products.length - visibleCount} remaining)
               </button>

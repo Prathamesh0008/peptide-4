@@ -6,7 +6,7 @@ export default function Loading() {
       <div className="h-10 w-2/3 max-w-xl bg-panel animate-pulse mb-10" />
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {[1, 2, 3].map((n) => (
-          <div key={n} className="border border-line bg-white p-4">
+          <div key={n} className="border border-line bg-panel p-4">
             <div className="aspect-square w-full bg-panel animate-pulse mb-4" />
             <div className="h-5 w-3/4 bg-panel animate-pulse mb-2" />
             <div className="h-4 w-1/2 bg-panel animate-pulse" />

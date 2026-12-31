@@ -162,14 +162,14 @@ export function InventoryWorkbench({
   return (
     <div className="space-y-4">
       {/* Compact collection shortcuts + workbench toolbar */}
-      <div className="flex flex-wrap items-center gap-1.5">
+      <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
           onClick={() => { setCatSlug(""); setStockFilter("in_stock"); }}
-          className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
+          className={`rounded-full px-4 py-1 text-xs font-semibold transition-colors ${
             stockFilter === "in_stock" && !catSlug
               ? "bg-cobalt text-white"
-              : "border border-line bg-white text-charcoal hover:border-cobalt"
+              : "border border-line bg-panel text-charcoal hover:border-cobalt"
           }`}
         >
           In stock now
@@ -177,10 +177,10 @@ export function InventoryWorkbench({
         <button
           type="button"
           onClick={() => { setCatSlug(""); setStockFilter("all"); }}
-          className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
+          className={`rounded-full px-4 py-1 text-xs font-semibold transition-colors ${
             stockFilter === "all" && !catSlug
-              ? "bg-charcoal text-white"
-              : "border border-line bg-white text-charcoal hover:border-charcoal"
+              ? "bg-charcoal text-surface"
+              : "border border-line bg-panel text-charcoal hover:border-charcoal"
           }`}
         >
           All ({products.length})
@@ -188,9 +188,9 @@ export function InventoryWorkbench({
         <button
           type="button"
           onClick={() => setStockFilter("low_stock")}
-          className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
+          className={`rounded-full px-4 py-1 text-xs font-semibold transition-colors ${
             stockFilter === "low_stock"
-              ? "bg-amber-ink text-white"
+              ? "bg-amber-ink text-surface"
               : "border border-amber-ink/30 bg-amber-bg text-amber-ink hover:border-amber-ink"
           }`}
         >
@@ -201,10 +201,10 @@ export function InventoryWorkbench({
             key={c.slug}
             type="button"
             onClick={() => setCatSlug(c.slug === catSlug ? "" : c.slug)}
-            className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+            className={`rounded-full px-4 py-1 text-xs font-medium transition-colors ${
               catSlug === c.slug
                 ? "bg-cobalt text-white"
-                : "border border-line bg-white text-muted hover:border-charcoal hover:text-charcoal"
+                : "border border-line bg-panel text-muted hover:border-charcoal hover:text-charcoal"
             }`}
           >
             {c.name}
@@ -212,7 +212,7 @@ export function InventoryWorkbench({
         ))}
       </div>
 
-      <div className="grid grid-cols-1 gap-2.5 rounded border border-line bg-white p-3 md:grid-cols-12 md:items-center">
+      <div className="grid grid-cols-1 gap-2 rounded border border-line bg-panel p-4 md:grid-cols-12 md:items-center">
         <div className="relative md:col-span-5">
           <label htmlFor="wb-search" className="sr-only">Filter inventory</label>
           <Search className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
@@ -226,7 +226,7 @@ export function InventoryWorkbench({
               router.replace(url, { scroll: false });
             }}
             placeholder="Filter SKU, name, or lot code…"
-            className="w-full rounded border border-line bg-surface py-2 pl-9 pr-3 text-sm"
+            className="w-full rounded border border-line bg-surface py-2 pl-9 pr-4 text-base"
           />
         </div>
 
@@ -234,7 +234,7 @@ export function InventoryWorkbench({
           aria-label="Availability filter"
           value={stockFilter}
           onChange={(e) => setStockFilter(e.target.value as "all" | "in_stock" | "low_stock")}
-          className="rounded border border-line bg-surface px-2.5 py-2 text-xs font-medium md:col-span-2"
+          className="rounded border border-line bg-surface px-2 py-2 text-xs font-medium md:col-span-2"
         >
           <option value="all">All availability</option>
           <option value="in_stock">In stock only</option>
@@ -245,7 +245,7 @@ export function InventoryWorkbench({
           aria-label="Sort inventory"
           value={sort}
           onChange={(e) => setSort(e.target.value as typeof sort)}
-          className="rounded border border-line bg-surface px-2.5 py-2 text-xs font-medium md:col-span-2"
+          className="rounded border border-line bg-surface px-2 py-2 text-xs font-medium md:col-span-2"
         >
           <option value="featured">Default order</option>
           <option value="price_asc">Price: Low → High</option>
@@ -254,7 +254,7 @@ export function InventoryWorkbench({
         </select>
 
         <div className="flex items-center justify-between gap-2 md:col-span-3 md:justify-end">
-          <span className="font-mono text-[11px] text-muted tabular-nums">
+          <span className="font-mono text-xs text-muted tabular-nums">
             {filtered.length} SKUs
           </span>
           <div className="inline-flex rounded border border-line bg-surface p-0.5" role="group" aria-label="Layout view">
@@ -262,7 +262,7 @@ export function InventoryWorkbench({
               type="button"
               aria-pressed={view === "list"}
               onClick={() => setView("list")}
-              className={`inline-flex items-center gap-1 rounded px-2.5 py-1 text-xs font-semibold ${
+              className={`inline-flex items-center gap-1 rounded px-2 py-1 text-xs font-semibold ${
                 view === "list" ? "bg-cobalt text-white" : "text-muted hover:text-charcoal"
               }`}
             >
@@ -273,7 +273,7 @@ export function InventoryWorkbench({
               type="button"
               aria-pressed={view === "grid"}
               onClick={() => setView("grid")}
-              className={`inline-flex items-center gap-1 rounded px-2.5 py-1 text-xs font-semibold ${
+              className={`inline-flex items-center gap-1 rounded px-2 py-1 text-xs font-semibold ${
                 view === "grid" ? "bg-cobalt text-white" : "text-muted hover:text-charcoal"
               }`}
             >
@@ -286,12 +286,12 @@ export function InventoryWorkbench({
 
       {/* Results */}
       {filtered.length === 0 ? (
-        <div className="rounded border border-line bg-white p-10 text-center">
+        <div className="rounded border border-line bg-panel p-10 text-center">
           <p className="font-semibold text-charcoal">No matching SKUs</p>
           <button
             type="button"
             onClick={() => { setQuery(""); setCatSlug(""); setStockFilter("all"); }}
-            className="mt-3 rounded bg-cobalt px-4 py-2 text-xs font-semibold text-white"
+            className="mt-4 rounded bg-cobalt px-4 py-2 text-xs font-semibold text-white"
           >
             Reset filters
           </button>
@@ -302,7 +302,7 @@ export function InventoryWorkbench({
           className={
             view === "grid"
               ? "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-              : "divide-y divide-line rounded border border-line bg-white"
+              : "divide-y divide-line rounded border border-line bg-panel"
           }
         >
           {filtered.map((p) => {
@@ -317,19 +317,19 @@ export function InventoryWorkbench({
                 <div
                   key={p.id}
                   data-wb-item
-                  className={`grid min-w-0 grid-cols-1 gap-3 p-3 transition-colors duration-300 lg:grid-cols-12 lg:items-center lg:gap-4 ${
-                    flashed ? "bg-blue-50 ring-1 ring-inset ring-cobalt" : "bg-white hover:bg-surface/70"
+                  className={`grid min-w-0 grid-cols-1 gap-4 p-4 transition-colors duration-300 lg:grid-cols-12 lg:items-center lg:gap-4 ${
+                    flashed ? "bg-cobalt/20 ring-1 ring-inset ring-cobalt" : "bg-panel hover:bg-surface/70"
                   }`}
                 >
-                  <div className="flex items-center gap-3 lg:col-span-4">
+                  <div className="flex items-center gap-4 lg:col-span-4">
                     <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded border border-line bg-panel">
                       <Image src={p.imageUrl} alt={p.name} fill sizes="48px" className="object-cover" />
                     </div>
                     <div className="min-w-0">
-                      <Link href={`/products/${p.slug}`} className="block truncate text-sm font-semibold text-charcoal hover:text-cobalt">
+                      <Link href={`/products/${p.slug}`} className="block truncate text-base font-semibold text-charcoal hover:text-cobalt">
                         {p.name}
                       </Link>
-                      <p className="font-mono text-[11px] text-muted">
+                      <p className="font-mono text-xs text-muted">
                         {activeVar.sku} · {p.categoryName}
                       </p>
                     </div>
@@ -342,7 +342,7 @@ export function InventoryWorkbench({
                         type="button"
                         aria-pressed={v.id === activeVar.id}
                         onClick={() => setVariantChoice((prev) => ({ ...prev, [p.id]: v.id }))}
-                        className={`rounded border px-2 py-1 text-[11px] font-semibold ${
+                        className={`rounded border px-2 py-1 text-xs font-semibold ${
                           v.id === activeVar.id
                             ? "border-cobalt bg-cobalt text-white"
                             : v.stockQty === 0
@@ -355,17 +355,17 @@ export function InventoryWorkbench({
                     ))}
                   </div>
 
-                  <div className="flex items-center gap-3 lg:col-span-2">
-                    <span className="text-sm font-bold tabular-nums text-charcoal">
+                  <div className="flex items-center gap-4 lg:col-span-2">
+                    <span className="text-base font-bold tabular-nums text-charcoal">
                       {formatInr(activeVar.pricePaise)}
                     </span>
                     <span
-                      className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase ${
+                      className={`rounded px-2 py-0.5 font-mono text-xs font-bold uppercase ${
                         oos
-                          ? "bg-red-100 text-red-800"
+                          ? "bg-red-950/70 text-red-300"
                           : low
                             ? "bg-amber-bg text-amber-ink"
-                            : "bg-blue-50 text-cobalt"
+                            : "bg-cobalt/20 text-cobalt"
                       }`}
                     >
                       {oos ? "Sold out" : `${activeVar.stockQty} left`}
@@ -376,7 +376,7 @@ export function InventoryWorkbench({
                     {oos ? (
                       <form
                         onSubmit={(e) => void submitRestock(e, p, activeVar.id, activeVar.sku)}
-                        className="flex min-w-0 flex-1 gap-1.5"
+                        className="flex min-w-0 flex-1 gap-2"
                       >
                         <input
                           type="email"
@@ -387,23 +387,23 @@ export function InventoryWorkbench({
                             setRestockEmails((prev) => ({ ...prev, [activeVar.id]: e.target.value }))
                           }
                           placeholder="Email for restock"
-                          className="min-w-0 flex-1 rounded border border-line bg-surface px-2 py-1.5 text-xs"
+                          className="min-w-0 flex-1 rounded border border-line bg-surface px-2 py-2 text-xs"
                         />
-                        <button type="submit" className="shrink-0 rounded bg-charcoal px-2.5 py-1.5 text-[11px] font-semibold text-white">
+                        <button type="submit" className="shrink-0 rounded bg-cobalt px-2 py-2 text-xs font-semibold text-white hover:bg-cobalt-dark">
                           Notify
                         </button>
                       </form>
                     ) : (
                       <div className="flex items-center gap-2">
                         <div className="inline-flex items-center rounded border border-line bg-surface">
-                          <button type="button" onClick={() => setQtyChoice((prev) => ({ ...prev, [activeVar.id]: Math.max(1, qty - 1) }))} aria-label="Decrease qty" className="p-1.5 hover:bg-panel"><Minus className="h-3 w-3" /></button>
+                          <button type="button" onClick={() => setQtyChoice((prev) => ({ ...prev, [activeVar.id]: Math.max(1, qty - 1) }))} aria-label="Decrease qty" className="p-2 hover:bg-panel"><Minus className="h-3 w-3" /></button>
                           <span className="min-w-[1.8rem] text-center text-xs font-bold tabular-nums">{qty}</span>
-                          <button type="button" onClick={() => setQtyChoice((prev) => ({ ...prev, [activeVar.id]: Math.min(activeVar.stockQty, qty + 1) }))} aria-label="Increase qty" className="p-1.5 hover:bg-panel"><Plus className="h-3 w-3" /></button>
+                          <button type="button" onClick={() => setQtyChoice((prev) => ({ ...prev, [activeVar.id]: Math.min(activeVar.stockQty, qty + 1) }))} aria-label="Increase qty" className="p-2 hover:bg-panel"><Plus className="h-3 w-3" /></button>
                         </div>
                         <button
                           type="button"
                           onClick={() => handleAdd(p)}
-                          className="shrink-0 rounded bg-cobalt px-3 py-1.5 text-xs font-semibold text-white hover:bg-cobalt-dark"
+                          className="shrink-0 rounded bg-cobalt px-4 py-2 text-xs font-semibold text-white hover:bg-cobalt-dark"
                         >
                           {flashed ? "Added ✓" : "Add"}
                         </button>
@@ -416,13 +416,13 @@ export function InventoryWorkbench({
                         triggerRef.current = e.currentTarget;
                         setQuickProduct(p);
                       }}
-                      className="shrink-0 rounded border border-line p-1.5 text-muted hover:border-charcoal hover:text-charcoal"
+                      className="shrink-0 rounded border border-line p-2 text-muted hover:border-charcoal hover:text-charcoal"
                     >
                       <Eye className="h-3.5 w-3.5" />
                     </button>
                   </div>
                   {restockMsg[activeVar.id] ? (
-                    <p role="status" className="text-right text-[11px] text-cobalt lg:col-span-12">
+                    <p role="status" className="text-right text-xs text-cobalt lg:col-span-12">
                       {restockMsg[activeVar.id]}
                     </p>
                   ) : null}
@@ -436,31 +436,31 @@ export function InventoryWorkbench({
                 key={p.id}
                 data-wb-item
                 className={`flex h-full flex-col rounded border transition-colors ${
-                  flashed ? "border-cobalt bg-blue-50/60" : "border-line bg-white hover:border-charcoal"
+                  flashed ? "border-cobalt bg-cobalt/20" : "border-line bg-panel hover:border-charcoal"
                 }`}
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-line bg-panel">
                   <Image src={p.imageUrl} alt={p.name} fill sizes="(max-width: 640px) 100vw, 25vw" className="object-cover" />
                   <span
-                    className={`absolute left-2.5 top-2.5 rounded px-2 py-0.5 font-mono text-[10px] font-bold uppercase ${
-                      oos ? "bg-red-100 text-red-800" : low ? "bg-amber-bg text-amber-ink" : "bg-cobalt text-white"
+                    className={`absolute left-2.5 top-2.5 rounded px-2 py-0.5 font-mono text-xs font-bold uppercase ${
+                      oos ? "border border-red-400/40 bg-red-950/90 text-red-200" : low ? "border border-amber-400/40 bg-amber-950/90 text-amber-300" : "bg-cobalt text-white"
                     }`}
                   >
                     {oos ? "Sold out" : low ? `Low · ${activeVar.stockQty}` : `In stock · ${activeVar.stockQty}`}
                   </span>
                 </div>
-                <div className="flex flex-1 flex-col p-3.5">
-                  <Link href={`/products/${p.slug}`} className="text-sm font-bold text-charcoal hover:text-cobalt">
+                <div className="flex flex-1 flex-col p-4">
+                  <Link href={`/products/${p.slug}`} className="text-base font-bold text-charcoal hover:text-cobalt">
                     {p.name}
                   </Link>
-                  <div className="mt-2.5 flex flex-wrap gap-1">
+                  <div className="mt-2 flex flex-wrap gap-1">
                     {p.variants.map((v) => (
                       <button
                         key={v.id}
                         type="button"
                         aria-pressed={v.id === activeVar.id}
                         onClick={() => setVariantChoice((prev) => ({ ...prev, [p.id]: v.id }))}
-                        className={`rounded border px-2 py-0.5 text-[11px] font-semibold ${
+                        className={`rounded border px-2 py-0.5 text-xs font-semibold ${
                           v.id === activeVar.id
                             ? "border-cobalt bg-cobalt text-white"
                             : v.stockQty === 0
@@ -472,7 +472,7 @@ export function InventoryWorkbench({
                       </button>
                     ))}
                   </div>
-                  <div className="mt-auto pt-3">
+                  <div className="mt-auto pt-4">
                     <div className="mb-2 flex items-center justify-between">
                       <span className="text-base font-bold tabular-nums text-charcoal">{formatInr(activeVar.pricePaise)}</span>
                       <button
@@ -487,7 +487,7 @@ export function InventoryWorkbench({
                       </button>
                     </div>
                     {oos ? (
-                      <form onSubmit={(e) => void submitRestock(e, p, activeVar.id, activeVar.sku)} className="flex gap-1.5">
+                      <form onSubmit={(e) => void submitRestock(e, p, activeVar.id, activeVar.sku)} className="flex gap-2">
                         <input
                           type="email"
                           required
@@ -495,23 +495,23 @@ export function InventoryWorkbench({
                           value={restockEmails[activeVar.id] ?? ""}
                           onChange={(e) => setRestockEmails((prev) => ({ ...prev, [activeVar.id]: e.target.value }))}
                           placeholder="Restock email"
-                          className="min-w-0 flex-1 rounded border border-line bg-surface px-2 py-1.5 text-xs"
+                          className="min-w-0 flex-1 rounded border border-line bg-surface px-2 py-2 text-xs"
                         />
-                        <button type="submit" className="rounded bg-charcoal px-2.5 py-1.5 text-[11px] font-semibold text-white">Notify</button>
+                        <button type="submit" className="rounded bg-cobalt px-2 py-2 text-xs font-semibold text-white hover:bg-cobalt-dark">Notify</button>
                       </form>
                     ) : (
-                      <div className="flex gap-1.5">
+                      <div className="flex gap-2">
                         <div className="inline-flex items-center rounded border border-line bg-surface">
-                          <button type="button" onClick={() => setQtyChoice((prev) => ({ ...prev, [activeVar.id]: Math.max(1, qty - 1) }))} aria-label="Decrease qty" className="p-1.5"><Minus className="h-3 w-3" /></button>
+                          <button type="button" onClick={() => setQtyChoice((prev) => ({ ...prev, [activeVar.id]: Math.max(1, qty - 1) }))} aria-label="Decrease qty" className="p-2"><Minus className="h-3 w-3" /></button>
                           <span className="min-w-[1.6rem] text-center text-xs font-bold tabular-nums">{qty}</span>
-                          <button type="button" onClick={() => setQtyChoice((prev) => ({ ...prev, [activeVar.id]: Math.min(activeVar.stockQty, qty + 1) }))} aria-label="Increase qty" className="p-1.5"><Plus className="h-3 w-3" /></button>
+                          <button type="button" onClick={() => setQtyChoice((prev) => ({ ...prev, [activeVar.id]: Math.min(activeVar.stockQty, qty + 1) }))} aria-label="Increase qty" className="p-2"><Plus className="h-3 w-3" /></button>
                         </div>
-                        <button type="button" onClick={() => handleAdd(p)} className="flex-1 rounded bg-cobalt py-1.5 text-xs font-semibold text-white hover:bg-cobalt-dark">
+                        <button type="button" onClick={() => handleAdd(p)} className="flex-1 rounded bg-cobalt py-2 text-xs font-semibold text-white hover:bg-cobalt-dark">
                           {flashed ? "Added ✓" : "Add to cart"}
                         </button>
                       </div>
                     )}
-                    {restockMsg[activeVar.id] ? <p role="status" className="mt-1.5 text-[11px] text-cobalt">{restockMsg[activeVar.id]}</p> : null}
+                    {restockMsg[activeVar.id] ? <p role="status" className="mt-2 text-xs text-cobalt">{restockMsg[activeVar.id]}</p> : null}
                   </div>
                 </div>
               </article>
@@ -523,7 +523,7 @@ export function InventoryWorkbench({
       {/* Quick View Modal */}
       {quickProduct ? (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-charcoal/65 p-4"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="qv-title"
@@ -534,18 +534,18 @@ export function InventoryWorkbench({
             }
           }}
         >
-          <div className="w-full max-w-xl rounded-md border border-line bg-white p-6 shadow-2xl">
+          <div className="w-full max-w-xl rounded-md border border-line bg-panel p-6 shadow-2xl">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="font-mono text-[11px] font-bold text-cobalt">{quickProduct.shortCode} · {quickProduct.categoryName}</p>
-                <h2 id="qv-title" className="mt-0.5 text-xl font-bold text-charcoal">{quickProduct.name}</h2>
+                <p className="font-mono text-xs font-bold text-cobalt">{quickProduct.shortCode} · {quickProduct.categoryName}</p>
+                <h2 id="qv-title" className="mt-0.5 text-2xl font-bold text-charcoal">{quickProduct.name}</h2>
               </div>
               <button
                 ref={closeQuickRef}
                 type="button"
                 aria-label="Close quick view"
                 onClick={() => { setQuickProduct(null); triggerRef.current?.focus(); }}
-                className="rounded border border-line p-1.5 text-muted hover:text-charcoal"
+                className="rounded border border-line p-2 text-muted hover:text-charcoal"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -554,7 +554,7 @@ export function InventoryWorkbench({
               <div className="relative aspect-square overflow-hidden rounded border border-line bg-panel sm:col-span-5">
                 <Image src={quickProduct.imageUrl} alt={quickProduct.name} fill sizes="220px" className="object-cover" />
               </div>
-              <div className="space-y-3 text-sm sm:col-span-7">
+              <div className="space-y-4 text-base sm:col-span-7">
                 <p className="text-muted">{quickProduct.description}</p>
                 <p className="font-mono text-xs text-muted">
                   Batch: <strong className="text-charcoal">{quickProduct.batchCode || "None attached"}</strong>

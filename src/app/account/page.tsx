@@ -21,7 +21,7 @@ export default async function AccountPage() {
   return (
     <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
       <Breadcrumbs items={[{ label: "Account" }]} />
-      <h1 className="mb-8 font-bold text-3xl font-semibold text-charcoal">
+      <h1 className="mb-8 font-bold text-2xl font-semibold text-charcoal">
         Account & order history
       </h1>
       <AccountDashboard initialUser={user} orders={orders} />

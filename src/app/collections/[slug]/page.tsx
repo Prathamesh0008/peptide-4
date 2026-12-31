@@ -58,13 +58,13 @@ export default async function CollectionDetailPage({
       <p className="font-mono text-xs uppercase tracking-[0.18em] text-cobalt">
         Collection {cat.code}
       </p>
-      <h1 className="mt-2 font-bold text-3xl font-semibold tracking-tight text-charcoal sm:text-4xl">
+      <h1 className="mt-2 font-bold text-2xl font-semibold tracking-tight text-charcoal sm:text-5xl">
         {cat.name}
       </h1>
-      <p className="mt-2 max-w-2xl text-sm text-muted mb-8">
+      <p className="mt-2 max-w-2xl text-base text-muted mb-8">
         {cat.description}
       </p>
-      <Suspense fallback={<p className="text-sm text-muted">Loading collection…</p>}>
+      <Suspense fallback={<p className="text-base text-muted">Loading collection…</p>}>
         <CatalogueBrowser
           products={products}
           categories={categories}

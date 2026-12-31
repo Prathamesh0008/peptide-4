@@ -27,19 +27,19 @@ export default async function AdminPage() {
   if (user.role !== "admin") {
     return (
       <section className="mx-auto max-w-2xl px-4 py-20 text-center sm:px-6">
-        <p className="font-mono text-xs uppercase tracking-[0.18em] text-red-700">
+        <p className="font-mono text-xs uppercase tracking-[0.18em] text-red-300">
           403 · Admin role required
         </p>
-        <h1 className="mt-3 font-bold text-3xl font-semibold text-charcoal">
+        <h1 className="mt-4 font-bold text-2xl font-semibold text-charcoal">
           Restricted workspace
         </h1>
-        <p className="mt-3 text-sm text-muted">
+        <p className="mt-4 text-base text-muted">
           Signed in as <strong>{user.email}</strong> (customer role). Create a local admin account using{" "}
           <code className="font-mono">npm.cmd run create-admin</code>.
         </p>
         <Link
           href="/account"
-          className="mt-6 inline-block bg-cobalt px-5 py-2.5 text-sm font-semibold text-white"
+          className="mt-6 inline-block bg-cobalt px-6 py-2 text-base font-semibold text-white"
         >
           Back to account
         </Link>
@@ -54,10 +54,10 @@ export default async function AdminPage() {
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-cobalt">
           Role-Protected Demo Desk
         </p>
-        <h1 className="mt-2 font-bold text-3xl font-semibold text-charcoal">
+        <h1 className="mt-2 font-bold text-2xl font-semibold text-charcoal">
           Benchstock Admin Console
         </h1>
-        <p className="mt-1 text-sm text-muted">
+        <p className="mt-1 text-base text-muted">
           Changes persist directly to <code className="font-mono">data/bs-lab.sqlite</code> and appear immediately on the storefront.
         </p>
       </div>

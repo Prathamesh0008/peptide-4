@@ -91,7 +91,7 @@ export function StoreProviders({ initialUser, children }: { initialUser: ClientU
     <Ctx.Provider value={val}>
       {children}
       {toast ? (
-        <div role="status" aria-live="polite" className="fixed bottom-4 right-4 z-[90] rounded border border-cobalt bg-charcoal px-4 py-2 text-xs font-semibold text-white shadow-lg">
+        <div role="status" aria-live="polite" className="fixed bottom-4 right-4 z-[90] rounded border border-cobalt bg-panel px-4 py-2 text-xs font-semibold text-charcoal shadow-lg">
           {toast}
         </div>
       ) : null}

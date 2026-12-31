@@ -6,22 +6,22 @@ export default function NotFound() {
       <p className="font-mono text-xs uppercase tracking-[0.2em] text-cobalt">
         404 · Not found
       </p>
-      <h1 className="mt-3 font-bold text-4xl font-semibold tracking-tight text-charcoal">
+      <h1 className="mt-4 font-bold text-5xl font-semibold tracking-tight text-charcoal">
         That record does not exist
       </h1>
-      <p className="mt-3 text-sm text-muted">
+      <p className="mt-4 text-base text-muted">
         The pack, collection or batch document URL could not be found in Benchstock.
       </p>
-      <div className="mt-8 flex flex-wrap justify-center gap-3">
+      <div className="mt-8 flex flex-wrap justify-center gap-4">
         <Link
           href="/shop"
-          className="bg-cobalt px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-cobalt-dark"
+          className="bg-cobalt px-6 py-2 text-base font-medium text-white transition-colors hover:bg-cobalt-dark"
         >
           Browse catalogue
         </Link>
         <Link
           href="/documents"
-          className="border border-line bg-white px-5 py-2.5 text-sm font-medium text-charcoal transition-colors hover:border-cobalt"
+          className="border border-line bg-panel px-6 py-2 text-base font-medium text-charcoal transition-colors hover:border-cobalt"
         >
           Check lab results
         </Link>

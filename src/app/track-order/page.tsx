@@ -17,14 +17,14 @@ export default function TrackOrderPage() {
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-cobalt">
           Ownership-Protected Lookup
         </p>
-        <h1 className="mt-2 font-bold text-3xl font-semibold text-charcoal sm:text-4xl">
+        <h1 className="mt-2 font-bold text-2xl font-semibold text-charcoal sm:text-5xl">
           Track a demo order
         </h1>
-        <p className="mt-2 text-sm text-muted">
+        <p className="mt-2 text-base text-muted">
           Guests enter both order number and receipt token. Signed-in order owners can look up their own orders by order number alone.
         </p>
       </div>
-      <Suspense fallback={<p className="text-sm text-muted">Loading tracker…</p>}>
+      <Suspense fallback={<p className="text-base text-muted">Loading tracker…</p>}>
         <TrackOrderClient />
       </Suspense>
     </section>
