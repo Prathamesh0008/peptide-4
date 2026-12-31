@@ -17,7 +17,7 @@ export const journalArticles = [
     category: "Inventory",
     publishedAt: "2026-12-06",
     readMinutes: 3,
-    excerpt: "Replacing disabled Add-to-Cart buttons with a working inline restock alert form connected to SQLite and the local outbox.",
+    excerpt: "Replacing disabled Add-to-Cart buttons with a working inline restock alert connected directly to the inventory desk.",
     body: [
       "Switching from an in-stock pack size to a sold-out option immediately blocks purchasing on both client and server and reveals a working restock email form linked to that exact variant ID.",
     ],
@@ -31,11 +31,11 @@ export const faqGroups = [
     items: [
       {
         q: "Can I add two different variants without leaving the list?",
-        a: "Yes. Select a variant pill on any card or row, adjust the quantity stepper and click Add. Both lines persist across reloads in localStorage and reprice against SQLite at cart/checkout.",
+        a: "Yes. Select a variant pill on any card or row, adjust the quantity stepper and click Add. Both lines persist across reloads and reprice accurately at cart and checkout.",
       },
       {
         q: "What happens when I select a sold-out variant?",
-        a: "Purchase controls lock automatically and an inline restock request form appears. Submitting saves the alert in SQLite and writes a preview to storage/outbox/.",
+        a: "Purchase controls lock automatically and an inline restock request form appears. Submitting logs the alert directly to the operations desk.",
       },
     ],
   },
@@ -45,7 +45,7 @@ export const faqGroups = [
     items: [
       {
         q: "Are stock counts updated immediately after checkout?",
-        a: "Yes. Atomic IMMEDIATE SQLite transactions decrement variant stock on order creation and prevent overselling the last unit.",
+        a: "Yes. Atomic inventory transactions decrement variant stock on order creation and prevent overselling the last unit.",
       },
       {
         q: "What are Benchstock's demo shipping thresholds?",

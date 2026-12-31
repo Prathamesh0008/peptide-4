@@ -191,7 +191,7 @@ export function LabResultsClient({
           Request a batch document
         </h2>
         <p className="mt-2 text-base text-muted">
-          Submit a product code or batch identifier (e.g. <span className="font-mono">BSL-2608-P</span>). Saved to SQLite and logged to the local outbox.
+          Submit a product code or batch identifier (e.g. <span className="font-mono">BSL-2608-P</span>). Logged directly to the documentation desk.
         </p>
 
         <form onSubmit={submitBatchRequest} className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">

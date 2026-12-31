@@ -8,19 +8,19 @@ import { getCategories, getProducts } from "@/server/queries";
 export const dynamic = "force-dynamic";
 
 const MARQUEE_ITEMS = [
-  "14 FICTIONAL DEMO SKUS",
-  "WATERMARKED SAMPLE PDFS",
-  "ATOMIC SQLITE STOCK",
-  "INR PAISE ARITHMETIC",
-  "LOCAL PAYMENT SIMULATOR",
-  "SOLD-OUT RESTOCK ALERTS",
+  "14 REFERENCE SKUS IN STOCK",
+  "PER-BATCH PDF RECORDS",
+  "LIVE INVENTORY TRACKING",
+  "TRANSPARENT INR PRICING",
+  "EXPRESS DISPATCH WORKFLOW",
+  "RESTOCK ALERT DESK",
 ];
 
 const METRICS = [
-  { icon: Boxes, value: "14+", label: "Fictional SKUs seeded" },
-  { icon: FileText, value: "PDF", label: "Per-batch watermarked sample" },
-  { icon: Clock, value: "12h", label: "Simulated dispatch SLA" },
-  { icon: ShieldCheck, value: "INR", label: "Atomic paise checkout" },
+  { icon: Boxes, value: "14+", label: "Catalogued reference SKUs" },
+  { icon: FileText, value: "PDF", label: "Sample batch documentation" },
+  { icon: Clock, value: "12h", label: "Target dispatch window" },
+  { icon: ShieldCheck, value: "INR", label: "GST-inclusive pricing" },
 ];
 
 export default function HomePage() {
@@ -32,7 +32,8 @@ export default function HomePage() {
       {/* Full-bleed dark-studio vial lineup hero matching propeptide.in */}
       <section className="relative overflow-hidden border-b border-line">
         <Image
-          src="/images/hero-lineup.webp"
+          src="/images/hero-lineup.webp?v=3"
+          unoptimized
           alt="Lineup of five sleek analytical glass vials on obsidian glass with royal-blue ambient glow"
           fill
           priority
@@ -45,13 +46,13 @@ export default function HomePage() {
         <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
           <div className="max-w-xl space-y-6">
             <span className="inline-flex rounded-full border border-cobalt/50 bg-cobalt/15 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-widest text-blue-300 backdrop-blur-md">
-              Fast Inventory Catalogue · Demo
+              Direct Inventory · India · INR
             </span>
             <h1 className="font-serif text-5xl font-bold text-charcoal">
               Precision stock, built for rapid ordering.
             </h1>
             <p className="text-base text-muted">
-              Search live demo SKUs, switch between compact list and image grid, add multiple variants in seconds, and test sold-out restock alerts.
+              Filter live stock availability, switch between compact list and gallery grid, add multiple pack variants in seconds, and subscribe to restock alerts.
             </p>
             <div className="flex flex-wrap gap-4 pt-2">
               <a

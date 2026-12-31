@@ -440,7 +440,7 @@ export function InventoryWorkbench({
                 }`}
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-line bg-panel">
-                  <Image src={p.imageUrl} alt={p.name} fill sizes="(max-width: 640px) 100vw, 25vw" className="object-cover" />
+                  <Image src={`${p.imageUrl}?v=3`} unoptimized alt={p.name} fill sizes="(max-width: 640px) 100vw, 25vw" className="object-cover" />
                   <span
                     className={`absolute left-2.5 top-2.5 rounded px-2 py-0.5 font-mono text-xs font-bold uppercase ${
                       oos ? "border border-red-400/40 bg-red-950/90 text-red-200" : low ? "border border-amber-400/40 bg-amber-950/90 text-amber-300" : "bg-cobalt text-white"
