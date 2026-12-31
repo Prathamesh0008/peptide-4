@@ -25,7 +25,7 @@ export const siteConfig = {
   description:
     "Benchstock is an independent fictional fast-inventory peptide catalogue demo for India with INR pricing and live stock indicators.",
   port: 3003,
-  baseUrl: process.env.SITE_URL || "http://127.0.0.1:3003",
+  baseUrl: process.env.SITE_URL || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://127.0.0.1:3003"),
   locale: "en-IN",
   currency: "INR" as const,
   demoBadge: "DEMO CATALOGUE · FICTIONAL STOCK",
